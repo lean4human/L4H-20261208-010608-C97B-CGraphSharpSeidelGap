@@ -24,6 +24,30 @@
           "value": "确定 C-图族的最优统一谱间隙，隔离了可能出现的局部特征值 ±1。对所有余图构成的类，定理 8.2(c) 给出了从区间 (−1,1) 外侧任意逼近 ±1 的特征值。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty and one-vertex graphs are excluded by the order condition. A one-vertex Seidel matrix [0] would violate the bound. The allowed one-block graphs are edgeless and have spectrum contained in {−1,n−1}; n=2 gives ±1. Both list parities are included. Set.Icc includes both ±√2. Only the possible ±1 modes are permitted inside. The sharpness witness uses strict inequalities at both ends and negation on the same graph.",
+        "correspondence": {
+          "conclusion": "The intersection of the real spectrum with Set.Icc (−√2) √2 is contained in {−1,1}. For every positive ε the target supplies k ≥ 2 and a single μ strictly between √2 and √2+ε such that μ and −μ belong to the same even-singleton C-graph spectrum. Thus each endpoint is excluded and any interval extension on either side admits a nontrivial eigenvalue.",
+          "correspondence": "The two English numbered clauses and their Chinese translations match the two Lean conjuncts. The paper poses the interval extension without specifying √2. The proposed explicit value and witness family are credited to the fixed trureturing declarations result and sharp. The exact real finite-matrix spectrum is equivalent to real eigenvalue membership.",
+          "definitions": "Definition 2.3 starts with an edgeless graph on a positive block, and complements the entire disjoint union of the earlier graph and a complete graph on the next block. The target reverses the chronological list and recurses on its tail, placing each newest Fin a block last. Its Seidel matrix is literally J − I − 2A over ℝ, as in Section 2, p. 4.",
+          "hypotheses": "Every block size is a positive natural, and 2 ≤ α.sum enforces the order restriction of Theorem 8.1 and excludes an empty list. Neither a parity restriction nor connectivity is imposed on the exclusion. Sharpness quantifies over each positive real tolerance.",
+          "reviewer": "site-review-vWc0gAYacL7wfuChL0sUzoPXh-VLygCcvFGbwg_IyM8",
+          "scope": "The formalization covers the interval clause of Open Problem 14.5 throughout the positive-block family of order at least two. Its spectral-determination clause concerns a separate question. Theorem 8.2(c) gives optimality of (−1,1) for the general cograph family, and the surveyed threshold-graph gap concerns another class.",
+          "source_statement": "In arXiv:2611.06981v1, Open Problem 14.5, printed p. 23, Manna, Mandal and Tura ask to extend the interval (−1,1) of Theorem 8.1 for C-graphs in the manner of Theorem 3.17. Section 8 last paragraph and Table 1 describe the same open interval question. The frozen manuscript makes that interval question precise by giving the closed candidate and its two-sided optimality."
+        },
+        "dependencies": "Target.lean imports Mathlib and uses native SimpleGraph.sum, complement, adjMatrix, Matrix.of, matrix subtraction, scalar multiplication, spectrum and Set.Icc. No spectral-gap result is assumed in the target. At fixed trureturing revision 5946c2135a8058501e3e5253290a7f766ae1443c, result and sharp have the full respective conclusions. The proof adapter identifies the recursive graphs by blockwise isomorphism and uses matrix reindexAlgEquiv with AlgEquiv.spectrum_eq.",
+        "domains": "All chronological positive integer compositions are represented by List ℕ with pointwise positivity and sum ≥ 2. The type built recursively from PEmpty and Fin a has exactly the sum of block sizes many vertices. The matrix and its spectrum are real. The witness list has exactly 2k blocks of size one.",
+        "evidence": {
+          "audit_sha256": "5b36feee8ea2f23b0b53db801f268bec22d3a9a4ba19090399c1fc9d5b579e1f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0f038a768303b7ccd37f9ab5267cd9e75f0be0f896688c92f92f08ee48682e4b"
+        },
+        "nonvacuity": "For example, α=[2] gives a two-vertex edgeless graph and α=[1,1] gives a two-vertex complete graph, both in the domain with spectrum {−1,1}. The witness assertion demands actual eigenvalues on a graph with at least four singleton vertices for every ε>0.",
+        "preparer": "site-publication-d614490761ed353a042f5ac337f0fc21f07d6632",
+        "reviewer": "site-review-vWc0gAYacL7wfuChL0sUzoPXh-VLygCcvFGbwg_IyM8",
+        "source_sha256": "1e71c86a201232e452558eb837f3ad2c6d97737bc4a921fb816a3ec6da87b26f",
+        "target_digest": "4e6f43185a8e0035198470f230c8180f4bb80ccd6121338610e76e53d3c12b11"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -36,7 +60,7 @@
         "revision": "d614490761ed353a042f5ac337f0fc21f07d6632",
         "sha256": "1e71c86a201232e452558eb837f3ad2c6d97737bc4a921fb816a3ec6da87b26f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e6f43185a8e0035198470f230c8180f4bb80ccd6121338610e76e53d3c12b11"
     }
   }
