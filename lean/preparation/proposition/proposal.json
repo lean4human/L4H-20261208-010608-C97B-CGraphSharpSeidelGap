@@ -1,0 +1,83 @@
+{
+  "clauses": [
+    {
+      "excerpt": "1. For every positive block list $\\alpha=(\\alpha_1,\\ldots,\\alpha_m)$ of total size at least two, if $\\lambda$ is a real eigenvalue of $S(C(\\alpha))$ and $-\\sqrt{2}\\le\\lambda\\le\\sqrt{2}$, then $\\lambda=-1$ or $\\lambda=1$.",
+      "id": "closed-gap",
+      "lean_fragment": "(∀ (α : List ℕ), (∀ a ∈ α, 0 < a) → 2 ≤ α.sum →\n    spectrum ℝ (seidelGapMatrix (seidelGapCGraph α)) ∩\n      Set.Icc (-Real.sqrt 2) (Real.sqrt 2) ⊆ ({-1, 1} : Set ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For each $\\varepsilon>0$, show that some $k\\ge 2$ and $\\mu\\in(\\sqrt{2},\\sqrt{2}+\\varepsilon)$ give both $\\mu$ and $-\\mu$ as Seidel eigenvalues of the same C-graph $C(1,\\ldots,1)$ with $2k$ singleton blocks.",
+      "id": "sharpness",
+      "lean_fragment": "(∀ ε : ℝ, 0 < ε → ∃ k : ℕ, 2 ≤ k ∧ ∃ μ : ℝ,\n    Real.sqrt 2 < μ ∧ μ < Real.sqrt 2 + ε ∧\n    μ ∈ spectrum ℝ (seidelGapMatrix (seidelGapCGraph (List.replicate (2 * k) 1))) ∧\n    -μ ∈ spectrum ℝ (seidelGapMatrix (seidelGapCGraph (List.replicate (2 * k) 1))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d614490761ed353a042f5ac337f0fc21f07d6632",
+  "reading": {
+    "en": {
+      "contribution": "The exact target specifies the largest uniform closed interval [−√2,√2] allowing only the possible ±1 eigenvalues, with both endpoints witnessed as optimal by the same even-singleton graphs. It gives a precise solution criterion for the interval part of the authors’ question.",
+      "credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura posed the interval extension in Open Problem 14.5 of arXiv:2611.06981v1 (2026). Li, Wang and Brunetti and Niu and Wang established the previous general-cograph gap. The explicit closed bound and sharpness are from trureturing at 5946c2135a8058501e3e5253290a7f766ae1443c, declarations MannaMandalTuraSeidelGap.result and sharp.",
+      "motivation": "Theorem 8.1 gives an open gap about zero for all cographs, while Theorem 8.2(c) locates general-cograph eigenvalues arbitrarily close to ±1 from outside. The sequence-defined C-graph subclass allows a strictly larger separation of the nontrivial modes.",
+      "statement": "Determine the largest interval about zero containing no Seidel eigenvalues other than the possible values $-1$ and $1$ for the C-graphs of Definition 2.3. The proposed sharp interval is $[-\\sqrt{2},\\sqrt{2}]$.\n\n1. For every positive block list $\\alpha=(\\alpha_1,\\ldots,\\alpha_m)$ of total size at least two, if $\\lambda$ is a real eigenvalue of $S(C(\\alpha))$ and $-\\sqrt{2}\\le\\lambda\\le\\sqrt{2}$, then $\\lambda=-1$ or $\\lambda=1$.\n2. For each $\\varepsilon>0$, show that some $k\\ge 2$ and $\\mu\\in(\\sqrt{2},\\sqrt{2}+\\varepsilon)$ give both $\\mu$ and $-\\mu$ as Seidel eigenvalues of the same C-graph $C(1,\\ldots,1)$ with $2k$ singleton blocks.",
+      "title": "The sharp Seidel spectral gap for C-graphs (Manna–Mandal–Tura, Open Problem 14.5)"
+    },
+    "zh": {
+      "contribution": "题面将原文的谱间隙扩展问题精确化为闭区间 [−√2,√2] 内只可能出现 ±1，并要求同一偶数单点块 C-图在每个正容差内同时实现两端的外侧逼近，从而确定全族的最佳统一区间。",
+      "credit": "Pallabi Manna、Santanu Mandal 与 Fernando C. Tura 在 2026 年的 arXiv:2611.06981v1 开放问题 14.5 首问提出谱间隙扩展。Li、Wang、Brunetti 与 Niu、Wang 给出一般余图的先前结果。具体闭区间与双侧最优性来自 trureturing 固定提交 5946c2135a8058501e3e5253290a7f766ae1443c 的 result、sharp。",
+      "motivation": "定理 8.1 给出所有至少两个顶点的余图的零附近开谱间隙。定理 8.2(c) 说明对一般余图，该间隙两侧都有特征值从外部任意逼近。由正整数块序列构造的 C-图族具有更大的非平凡特征值间隙。",
+      "statement": "求定义 2.3 中 C-图的塞德尔谱在零附近的最大区间，区间中只允许出现特征值 $-1$ 和 $1$。待证的最优区间为 $[-\\sqrt{2},\\sqrt{2}]$。\n\n1. 对任意各块大小均为正、总顶点数至少为二的块序列 $\\alpha=(\\alpha_1,\\ldots,\\alpha_m)$，若 $\\lambda$ 为 $S(C(\\alpha))$ 的实特征值且 $-\\sqrt{2}\\le\\lambda\\le\\sqrt{2}$，则 $\\lambda=-1$ 或 $\\lambda=1$。\n2. 对每个 $\\varepsilon>0$，证明存在 $k\\ge 2$ 和 $\\mu\\in(\\sqrt{2},\\sqrt{2}+\\varepsilon)$，使得 $\\mu$ 与 $-\\mu$ 都是同一个由 $2k$ 个单顶点块生成的 C-图 $C(1,\\ldots,1)$ 的塞德尔特征值。",
+      "title": "C-图的最优塞德尔谱间隙（Manna–Mandal–Tura 开放问题 14.5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-010608-C97B-CGraphSharpSeidelGap",
+  "review_scope": {
+    "boundary_cases": "The empty and one-vertex graphs are excluded by the order condition. A one-vertex Seidel matrix [0] would violate the bound. The allowed one-block graphs are edgeless and have spectrum contained in {−1,n−1}; n=2 gives ±1. Both list parities are included. Set.Icc includes both ±√2. Only the possible ±1 modes are permitted inside. The sharpness witness uses strict inequalities at both ends and negation on the same graph.",
+    "correspondence": {
+      "conclusion": "The intersection of the real spectrum with Set.Icc (−√2) √2 is contained in {−1,1}. For every positive ε the target supplies k ≥ 2 and a single μ strictly between √2 and √2+ε such that μ and −μ belong to the same even-singleton C-graph spectrum. Thus each endpoint is excluded and any interval extension on either side admits a nontrivial eigenvalue.",
+      "correspondence": "The two English numbered clauses and their Chinese translations match the two Lean conjuncts. The paper poses the interval extension without specifying √2. The proposed explicit value and witness family are credited to the fixed trureturing declarations result and sharp. The exact real finite-matrix spectrum is equivalent to real eigenvalue membership.",
+      "definitions": "Definition 2.3 starts with an edgeless graph on a positive block, and complements the entire disjoint union of the earlier graph and a complete graph on the next block. The target reverses the chronological list and recurses on its tail, placing each newest Fin a block last. Its Seidel matrix is literally J − I − 2A over ℝ, as in Section 2, p. 4.",
+      "hypotheses": "Every block size is a positive natural, and 2 ≤ α.sum enforces the order restriction of Theorem 8.1 and excludes an empty list. Neither a parity restriction nor connectivity is imposed on the exclusion. Sharpness quantifies over each positive real tolerance.",
+      "reviewer": "site-review-vWc0gAYacL7wfuChL0sUzoPXh-VLygCcvFGbwg_IyM8",
+      "scope": "The formalization covers the interval clause of Open Problem 14.5 throughout the positive-block family of order at least two. Its spectral-determination clause concerns a separate question. Theorem 8.2(c) gives optimality of (−1,1) for the general cograph family, and the surveyed threshold-graph gap concerns another class.",
+      "source_statement": "In arXiv:2611.06981v1, Open Problem 14.5, printed p. 23, Manna, Mandal and Tura ask to extend the interval (−1,1) of Theorem 8.1 for C-graphs in the manner of Theorem 3.17. Section 8 last paragraph and Table 1 describe the same open interval question. The frozen manuscript makes that interval question precise by giving the closed candidate and its two-sided optimality."
+    },
+    "dependencies": "Target.lean imports Mathlib and uses native SimpleGraph.sum, complement, adjMatrix, Matrix.of, matrix subtraction, scalar multiplication, spectrum and Set.Icc. No spectral-gap result is assumed in the target. At fixed trureturing revision 5946c2135a8058501e3e5253290a7f766ae1443c, result and sharp have the full respective conclusions. The proof adapter identifies the recursive graphs by blockwise isomorphism and uses matrix reindexAlgEquiv with AlgEquiv.spectrum_eq.",
+    "domains": "All chronological positive integer compositions are represented by List ℕ with pointwise positivity and sum ≥ 2. The type built recursively from PEmpty and Fin a has exactly the sum of block sizes many vertices. The matrix and its spectrum are real. The witness list has exactly 2k blocks of size one.",
+    "nonvacuity": "For example, α=[2] gives a two-vertex edgeless graph and α=[1,1] gives a two-vertex complete graph, both in the domain with spectrum {−1,1}. The witness assertion demands actual eigenvalues on a graph with at least four singleton vertices for every ε>0.",
+    "preparer": "site-publication-d614490761ed353a042f5ac337f0fc21f07d6632",
+    "reviewer": "site-review-vWc0gAYacL7wfuChL0sUzoPXh-VLygCcvFGbwg_IyM8",
+    "source_sha256": "1e71c86a201232e452558eb837f3ad2c6d97737bc4a921fb816a3ec6da87b26f",
+    "target_digest": "4e6f43185a8e0035198470f230c8180f4bb80ccd6121338610e76e53d3c12b11"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "locator": "arXiv:2611.06981v1, Open Problem 14.5 (Seidel), first clause, p. 23. See also §8, final paragraph, p. 17, and the Seidel row of Table 1, §13, p. 22.",
+    "path": "README.md",
+    "prior_credit": "Li–Wang–Brunetti proved the (−1,1) gap for cographs of order at least two (Theorem 8.1). Niu–Wang independently proved that gap and showed it is optimal for all cographs (Theorem 8.2(b)–(c)). trureturing at 5946c2135a8058501e3e5253290a7f766ae1443c proves the closed √2 exclusion on all positive-block C-graphs of order at least two (result), and two-sided sharpness on even singleton lists (sharp).",
+    "revision": "d614490761ed353a042f5ac337f0fc21f07d6632",
+    "sha256": "1e71c86a201232e452558eb837f3ad2c6d97737bc4a921fb816a3ec6da87b26f"
+  },
+  "source_digest": "1e71c86a201232e452558eb837f3ad2c6d97737bc4a921fb816a3ec6da87b26f",
+  "sources": {
+    "README.md": {
+      "sha256": "1e71c86a201232e452558eb837f3ad2c6d97737bc4a921fb816a3ec6da87b26f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical\n\n/-- The vertices of successive disjoint unions, in reverse block order. -/\ndef seidelGapVertices : List ℕ → Type\n  | [] => PEmpty\n  | a :: rest => seidelGapVertices rest ⊕ Fin a\n\ninstance seidelGapFintype : (rev : List ℕ) → Fintype (seidelGapVertices rev)\n  | [] => inferInstanceAs (Fintype PEmpty)\n  | a :: rest => by\n      change Fintype (seidelGapVertices rest ⊕ Fin a)\n      letI := seidelGapFintype rest\n      infer_instance\n\n/-- Each step complements the disjoint union of the earlier graph and a clique.\nThe first step gives an edgeless graph. -/\ndef seidelGapReverseCGraph : (rev : List ℕ) → SimpleGraph (seidelGapVertices rev)\n  | [] => ⊥\n  | a :: rest => ((seidelGapReverseCGraph rest).sum (⊤ : SimpleGraph (Fin a)))ᶜ\n\n/-- The C-graph in the chronological order of the positive block sizes. -/\n@[reducible] def seidelGapCGraph (α : List ℕ) :\n    SimpleGraph (seidelGapVertices α.reverse) :=\n  seidelGapReverseCGraph α.reverse\n\n/-- The real Seidel matrix J − I − 2A. -/\nnoncomputable def seidelGapMatrix {V : Type} (G : SimpleGraph V) : Matrix V V ℝ :=\n  Matrix.of (fun _ _ => 1) - 1 - (2 : ℝ) • G.adjMatrix ℝ\n\ndef wishpool_target_prop : Prop :=\n  (∀ (α : List ℕ), (∀ a ∈ α, 0 < a) → 2 ≤ α.sum →\n    spectrum ℝ (seidelGapMatrix (seidelGapCGraph α)) ∩\n      Set.Icc (-Real.sqrt 2) (Real.sqrt 2) ⊆ ({-1, 1} : Set ℝ)) ∧\n  (∀ ε : ℝ, 0 < ε → ∃ k : ℕ, 2 ≤ k ∧ ∃ μ : ℝ,\n    Real.sqrt 2 < μ ∧ μ < Real.sqrt 2 + ε ∧\n    μ ∈ spectrum ℝ (seidelGapMatrix (seidelGapCGraph (List.replicate (2 * k) 1))) ∧\n    -μ ∈ spectrum ℝ (seidelGapMatrix (seidelGapCGraph (List.replicate (2 * k) 1))))\n",
+    "state": "preparing",
+    "target_digest": "4e6f43185a8e0035198470f230c8180f4bb80ccd6121338610e76e53d3c12b11"
+  },
+  "target_id": "proposition"
+}
