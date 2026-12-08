@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty and one-vertex graphs are excluded by the order condition. A one-vertex Seidel matrix [0] would violate the bound. The allowed one-block graphs are edgeless and have spectrum contained in {−1,n−1}; n=2 gives ±1. Both list parities are included. Set.Icc includes both ±√2. Only the possible ±1 modes are permitted inside. The sharpness witness uses strict inequalities at both ends and negation on the same graph.",
+      "clause": "closed-gap",
+      "conclusion": "Membership in the spectrum intersected with Set.Icc at both signed square-root endpoints implies membership in the real set {−1,1}. Both ±√2 are thereby excluded since √2>1.",
+      "definitions": "Definition 2.3 starts with an edgeless graph on a positive block, and complements the entire disjoint union of the earlier graph and a complete graph on the next block. The target reverses the chronological list and recurses on its tail, placing each newest Fin a block last. Its Seidel matrix is literally J − I − 2A over ℝ, as in Section 2, p. 4.",
+      "dependencies": "Target.lean imports Mathlib and uses native SimpleGraph.sum, complement, adjMatrix, Matrix.of, matrix subtraction, scalar multiplication, spectrum and Set.Icc. No spectral-gap result is assumed in the target. At fixed trureturing revision 5946c2135a8058501e3e5253290a7f766ae1443c, result and sharp have the full respective conclusions. The proof adapter identifies the recursive graphs by blockwise isomorphism and uses matrix reindexAlgEquiv with AlgEquiv.spectrum_eq.",
+      "hypotheses": "Every block size is a positive natural, and 2 ≤ α.sum enforces the order restriction of Theorem 8.1 and excludes an empty list. Neither a parity restriction nor connectivity is imposed on the exclusion. Sharpness quantifies over each positive real tolerance.",
+      "nonvacuity": "For example, α=[2] gives a two-vertex edgeless graph and α=[1,1] gives a two-vertex complete graph, both in the domain with spectrum {−1,1}. The witness assertion demands actual eigenvalues on a graph with at least four singleton vertices for every ε>0.",
+      "quantifiers": "∀ α : List ℕ and subset inclusion quantify over every positive-block list and every eigenvalue in the closed interval, matching the first frozen numbered clause.",
+      "scope_and_credit": "The formalization covers the interval clause of Open Problem 14.5 throughout the positive-block family of order at least two. Its spectral-determination clause concerns a separate question. Theorem 8.2(c) gives optimality of (−1,1) for the general cograph family, and the surveyed threshold-graph gap concerns another class. The explicit endpoint value is the trureturing result, rather than a number asserted by the survey.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower inequality is strict, so the witnesses never fall at the excluded endpoints. The upper inequality is also strict, so an arbitrarily small open enlargement on either side already contains an offending eigenvalue.",
+      "clause": "sharpness",
+      "conclusion": "The strict bounds √2<μ<√2+ε and the simultaneous spectrum memberships for μ and −μ show that any outward enlargement of either endpoint admits a nontrivial eigenvalue. Thus the closed interval is maximal on both sides.",
+      "definitions": "List.replicate (2*k) 1 gives the chronological list of 2k singleton blocks in Definition 2.3. Both real spectra use the identical seidelGapMatrix and graph expression.",
+      "dependencies": "The fixed upstream sharp theorem supplies exactly these witnesses by singleton transfer states and reconstruction of eigenvectors. Matrix reindexing along the recursive graph isomorphism preserves their spectrum.",
+      "hypotheses": "A positive tolerance guarantees a nonempty interval (√2,√2+ε); the witness size k≥2 ensures 2k≥4 and satisfies the positive-block and order assumptions of the exclusion clause.",
+      "nonvacuity": "The witness condition requires genuine spectral membership, not merely the existence of a real number in an interval. The same graph with 2k nonempty blocks must carry both opposite eigenvalues.",
+      "quantifiers": "∀ ε : ℝ with 0 < ε, ∃ k : ℕ, 2 ≤ k and ∃ μ : ℝ gives a graph and a common pair of opposite eigenvalues for every tolerance. No uniform choice of k is required.",
+      "scope_and_credit": "The sharpness is a precise strengthening and resolution criterion of the requested interval extension, justified by the trureturing sharp theorem at the cited complete commit. The survey’s subsequent clause concerns spectral determination and has its own mathematical scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0f038a768303b7ccd37f9ab5267cd9e75f0be0f896688c92f92f08ee48682e4b",
+  "repository": "lean4human/L4H-20261208-010608-C97B-CGraphSharpSeidelGap",
+  "reviewer_operation": "site-review-vWc0gAYacL7wfuChL0sUzoPXh-VLygCcvFGbwg_IyM8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read arXiv:2611.06981v1 printed pp. 4–5 (Definition 2.3), p. 9 (Theorem 3.17), pp. 16–17 (Theorems 8.1 and 8.2 and the repeated open question), p. 22 (Table 1) and p. 23 (Open Problem 14.5). The first clause asks for a stronger interval for C-graphs. The manuscript states the concrete closed exclusion and two-sided optimality criterion, anchored by both numbered clauses. The target covers all positive-block compositions of order ≥2, including odd and even lists and the allowed one-block cases. The two strict witness inequalities and both spectrum memberships together establish maximality. The second clause of 14.5 is the separately stated spectral-determination question. Both bilingual versions have the same assumptions and conclusions and give the explicit refinement its correct upstream credit. The fixed declarations result and sharp have identical respective mathematical scopes after the blockwise graph isomorphism and spectrum reindexing.",
+  "source_digest": "1e71c86a201232e452558eb837f3ad2c6d97737bc4a921fb816a3ec6da87b26f",
+  "target_id": "proposition"
+}
