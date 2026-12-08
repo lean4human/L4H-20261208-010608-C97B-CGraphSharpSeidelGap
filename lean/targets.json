@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-010608-C97B-CGraphSharpSeidelGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the largest interval about zero containing no Seidel eigenvalues other than the possible values $-1$ and $1$ for the C-graphs of Definition 2.3. The proposed sharp interval is $[-\\sqrt{2},\\sqrt{2}]$.\n\n1. For every positive block list $\\alpha=(\\alpha_1,\\ldots,\\alpha_m)$ of total size at least two, if $\\lambda$ is a real eigenvalue of $S(C(\\alpha))$ and $-\\sqrt{2}\\le\\lambda\\le\\sqrt{2}$, then $\\lambda=-1$ or $\\lambda=1$.\n2. For each $\\varepsilon>0$, show that some $k\\ge 2$ and $\\mu\\in(\\sqrt{2},\\sqrt{2}+\\varepsilon)$ give both $\\mu$ and $-\\mu$ as Seidel eigenvalues of the same C-graph $C(1,\\ldots,1)$ with $2k$ singleton blocks.",
+          "title": "The sharp Seidel spectral gap for C-graphs (Manna–Mandal–Tura, Open Problem 14.5)",
+          "value": "Identifies the optimal uniform gap for the C-graph family and isolates the possible local eigenvalues ±1. For the class of all cographs, Theorem 8.2(c) gives eigenvalues arbitrarily close to ±1 from outside (−1,1)."
+        },
+        "zh": {
+          "statement": "求定义 2.3 中 C-图的塞德尔谱在零附近的最大区间，区间中只允许出现特征值 $-1$ 和 $1$。待证的最优区间为 $[-\\sqrt{2},\\sqrt{2}]$。\n\n1. 对任意各块大小均为正、总顶点数至少为二的块序列 $\\alpha=(\\alpha_1,\\ldots,\\alpha_m)$，若 $\\lambda$ 为 $S(C(\\alpha))$ 的实特征值且 $-\\sqrt{2}\\le\\lambda\\le\\sqrt{2}$，则 $\\lambda=-1$ 或 $\\lambda=1$。\n2. 对每个 $\\varepsilon>0$，证明存在 $k\\ge 2$ 和 $\\mu\\in(\\sqrt{2},\\sqrt{2}+\\varepsilon)$，使得 $\\mu$ 与 $-\\mu$ 都是同一个由 $2k$ 个单顶点块生成的 C-图 $C(1,\\ldots,1)$ 的塞德尔特征值。",
+          "title": "C-图的最优塞德尔谱间隙（Manna–Mandal–Tura 开放问题 14.5）",
+          "value": "确定 C-图族的最优统一谱间隙，隔离了可能出现的局部特征值 ±1。对所有余图构成的类，定理 8.2(c) 给出了从区间 (−1,1) 外侧任意逼近 ±1 的特征值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal",
+          "Fernando C. Tura"
+        ],
+        "locator": "arXiv:2611.06981v1, Open Problem 14.5 (Seidel), first clause, p. 23. See also §8, final paragraph, p. 17, and the Seidel row of Table 1, §13, p. 22.",
+        "path": "README.md",
+        "prior_credit": "Li–Wang–Brunetti proved the (−1,1) gap for cographs of order at least two (Theorem 8.1). Niu–Wang independently proved that gap and showed it is optimal for all cographs (Theorem 8.2(b)–(c)). trureturing at 5946c2135a8058501e3e5253290a7f766ae1443c proves the closed √2 exclusion on all positive-block C-graphs of order at least two (result), and two-sided sharpness on even singleton lists (sharp).",
+        "revision": "d614490761ed353a042f5ac337f0fc21f07d6632",
+        "sha256": "1e71c86a201232e452558eb837f3ad2c6d97737bc4a921fb816a3ec6da87b26f"
+      },
+      "state": "preparing",
+      "target_digest": "4e6f43185a8e0035198470f230c8180f4bb80ccd6121338610e76e53d3c12b11"
+    }
+  }
 }
